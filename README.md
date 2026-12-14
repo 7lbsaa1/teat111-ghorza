@@ -1,5 +1,11 @@
 # غرزة · Ghorza
 
+> **The store is locked.** `npm run build` now ships a single self-contained
+> lock page (`lock/index.html`) that reads "تم قفل الموقع بواسطة الادمن", so the
+> deployed site has no shop, no product data and no app routes. The full app
+> source is still here; `npm run build:app` builds it again, and reverting the
+> lock commit restores the store.
+
 The Ghorza brand site — bilingual (Arabic first, English second), RTL/LTR,
 day/night theme, built with Vite + React + TypeScript + Tailwind v4 and a
 shadcn-style `src/components/ui` layer.
