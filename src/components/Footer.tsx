@@ -6,7 +6,16 @@ import { useLang } from '@/i18n/LanguageProvider'
 import { useTheme } from '@/theme/ThemeProvider'
 
 const INSTAGRAM = 'https://www.instagram.com/ghor_za6/'
+
 const TIKTOK = 'https://www.tiktok.com/@ghorza6'
+
+/**
+ * Footer links are plain anchors, not <Link>s, so they bypass the router's
+ * basename and have to carry the deploy base themselves or they point at the
+ * domain root ('/size-chart') and miss the project subpath on GitHub Pages.
+ */
+const link = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
 /**
  * The torn-poster footer, re-cut for Ghorza: burgundy sheet, cream stock,
@@ -36,17 +45,17 @@ export function Footer() {
         {
           title: t.footer.shop,
           links: [
-            { label: t.footer.shopAll, href: '/#products' },
-            { label: t.footer.sizes, href: '/size-chart' },
+            { label: t.footer.shopAll, href: link('/#products') },
+            { label: t.footer.sizes, href: link('/size-chart') },
           ],
           cta: { label: t.footer.makeIt, href: INSTAGRAM },
         },
         {
           title: t.footer.policies,
           links: [
-            { label: t.footer.order, href: '/policies/order-payment' },
-            { label: t.footer.shipping, href: '/policies/shipping' },
-            { label: t.footer.exchange, href: '/policies/exchange-refund' },
+            { label: t.footer.order, href: link('/policies/order-payment') },
+            { label: t.footer.shipping, href: link('/policies/shipping') },
+            { label: t.footer.exchange, href: link('/policies/exchange-refund') },
           ],
         },
       ]}
